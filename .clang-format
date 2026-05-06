@@ -1,0 +1,14 @@
+﻿---
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterStruct: true
+  AfterFunction: true
+PointerAlignment: Left
+IndentWidth: 4
+TabWidth: 4
+AlignEscapedNewlines: LeftWithLastLine
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AlignFunctionDeclarations: true
+RemoveBracesLLVM: true
+...
