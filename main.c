@@ -1,4 +1,3 @@
-#include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -48,7 +47,7 @@ int main(void)
 
     grid game = grid_new();
 
-    srand(time(NULL));
+    SetRandomSeed(time(NULL));
 
     while (!WindowShouldClose()) {
         BeginDrawing();
@@ -118,8 +117,8 @@ grid grid_new(void)
                                   .actual_y = j * SQUARE_SIZE,
                                   .dist_from_egg = 0};
 
-    int egg_x = rand() % GRID_SIZE;
-    int egg_y = rand() % GRID_SIZE;
+    int egg_x = GetRandomValue(0, GRID_SIZE - 1);
+    int egg_y = GetRandomValue(0, GRID_SIZE - 1);
 
     g.egg_box = g.boxes[egg_x][egg_y];
     g.egg_box.dist_from_egg = 0;
@@ -146,9 +145,9 @@ void grid_draw(grid* g)
                            SQUARE_SIZE};
 
             if (curr_box.selected)
-                DrawRectangleLinesEx(r, 5, CURSOR_COLOR);
+                DrawRectangleLinesEx(r, SQUARE_SIZE / 10, CURSOR_COLOR);
             else
-                DrawRectangleLinesEx(r, 1, BOX_OUTLINE_COLOR);
+                DrawRectangleLinesEx(r, SQUARE_SIZE / 50, BOX_OUTLINE_COLOR);
 
             if (curr_box.used) {
                 char buff[8];
@@ -193,7 +192,7 @@ void grid_draw(grid* g)
                 Color c = ring_count[i][j] == used_count && used_count > 1
                               ? DEBUG_CIRCLE_COLLIDE_COLOR
                               : DEBUG_CIRCLE_COLOR;
-                DrawRectangleLinesEx(debug_rect, 3, c);
+                DrawRectangleLinesEx(debug_rect, SQUARE_SIZE / 15, c);
             }
     }
 }
