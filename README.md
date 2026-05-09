@@ -8,7 +8,7 @@ You'll need raylib installed
 Run this to build it
 
 ```bash
-gcc -Wall -Wextra -Wpedantic -lraylib -o egg-game main.c
+gcc -Wall -Wextra -Wpedantic -o egg-game main.c -lraylib
 ```
 Then run
 ```bash
